@@ -1,0 +1,139 @@
+{
+  "nodes": [
+    {
+      "id": "a1f0c3d4e5b62701",
+      "type": "text",
+      "x": 340,
+      "y": 300,
+      "width": 320,
+      "height": 160,
+      "color": "6",
+      "text": "# 室內設計 SEO 內容\n\n主題群集 · 內部連結規劃\n\n目標：讓相關文章互相導流，強化主題權重"
+    },
+    {
+      "id": "b2e1d4c5f6a73812",
+      "type": "text",
+      "x": -140,
+      "y": 0,
+      "width": 300,
+      "height": 170,
+      "color": "2",
+      "text": "## 老屋翻新\n\n**核心樞紐**\n主關鍵字：老屋翻新\n\n可延伸：格局重整、管線更新、預算規劃"
+    },
+    {
+      "id": "c3d2e5f6a7b84923",
+      "type": "text",
+      "x": 840,
+      "y": 0,
+      "width": 300,
+      "height": 170,
+      "color": "5",
+      "text": "## 浴室防滑\n\n主關鍵字：浴室防滑\n\n可延伸：防滑地磚、乾濕分離、無障礙設計"
+    },
+    {
+      "id": "d4e3f6a7b8c95a34",
+      "type": "text",
+      "x": -140,
+      "y": 620,
+      "width": 300,
+      "height": 170,
+      "color": "4",
+      "text": "## 綠建材\n\n主關鍵字：綠建材\n\n可延伸：低甲醛、環保塗料、健康宅"
+    },
+    {
+      "id": "e5f4a7b8c9d06b45",
+      "type": "text",
+      "x": 840,
+      "y": 620,
+      "width": 300,
+      "height": 170,
+      "color": "3",
+      "text": "## 系統櫃\n\n主關鍵字：系統櫃\n\n可延伸：收納規劃、板材選擇、客製化設計"
+    }
+  ],
+  "edges": [
+    {
+      "id": "f1a2b3c4d5e60011",
+      "fromNode": "a1f0c3d4e5b62701",
+      "fromSide": "left",
+      "toNode": "b2e1d4c5f6a73812",
+      "toSide": "right",
+      "color": "6",
+      "label": "主題樞紐"
+    },
+    {
+      "id": "f1a2b3c4d5e60022",
+      "fromNode": "a1f0c3d4e5b62701",
+      "fromSide": "right",
+      "toNode": "c3d2e5f6a7b84923",
+      "toSide": "left",
+      "color": "6"
+    },
+    {
+      "id": "f1a2b3c4d5e60033",
+      "fromNode": "a1f0c3d4e5b62701",
+      "fromSide": "left",
+      "toNode": "d4e3f6a7b8c95a34",
+      "toSide": "right",
+      "color": "6"
+    },
+    {
+      "id": "f1a2b3c4d5e60044",
+      "fromNode": "a1f0c3d4e5b62701",
+      "fromSide": "right",
+      "toNode": "e5f4a7b8c9d06b45",
+      "toSide": "left",
+      "color": "6"
+    },
+    {
+      "id": "f1a2b3c4d5e60055",
+      "fromNode": "b2e1d4c5f6a73812",
+      "fromSide": "right",
+      "toNode": "c3d2e5f6a7b84923",
+      "toSide": "left",
+      "fromEnd": "arrow",
+      "toEnd": "arrow",
+      "label": "翻新常改浴室"
+    },
+    {
+      "id": "f1a2b3c4d5e60066",
+      "fromNode": "b2e1d4c5f6a73812",
+      "fromSide": "bottom",
+      "toNode": "d4e3f6a7b8c95a34",
+      "toSide": "top",
+      "fromEnd": "arrow",
+      "toEnd": "arrow",
+      "label": "翻新選綠建材"
+    },
+    {
+      "id": "f1a2b3c4d5e60077",
+      "fromNode": "b2e1d4c5f6a73812",
+      "fromSide": "bottom",
+      "toNode": "e5f4a7b8c9d06b45",
+      "toSide": "top",
+      "fromEnd": "arrow",
+      "toEnd": "arrow",
+      "label": "翻新做收納"
+    },
+    {
+      "id": "f1a2b3c4d5e60088",
+      "fromNode": "d4e3f6a7b8c95a34",
+      "fromSide": "right",
+      "toNode": "e5f4a7b8c9d06b45",
+      "toSide": "left",
+      "fromEnd": "arrow",
+      "toEnd": "arrow",
+      "label": "低甲醛板材"
+    },
+    {
+      "id": "f1a2b3c4d5e60099",
+      "fromNode": "c3d2e5f6a7b84923",
+      "fromSide": "bottom",
+      "toNode": "d4e3f6a7b8c95a34",
+      "toSide": "top",
+      "fromEnd": "arrow",
+      "toEnd": "arrow",
+      "label": "防滑建材"
+    }
+  ]
+}
