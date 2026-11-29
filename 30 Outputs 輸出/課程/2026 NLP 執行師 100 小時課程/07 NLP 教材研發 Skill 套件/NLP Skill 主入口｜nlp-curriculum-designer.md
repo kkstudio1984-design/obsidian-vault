@@ -47,6 +47,14 @@ tags:
 ### Templates（標準空白模板）
 - [unit-brief.md](templates/unit-brief.md)｜[student-handbook.md](templates/student-handbook.md)｜[trainer-guide.md](templates/trainer-guide.md)｜[technical-sop.md](templates/technical-sop.md)｜[practice-checklist.md](templates/practice-checklist.md)｜[assessment-rubric.md](templates/assessment-rubric.md)｜[handoff.md](templates/handoff.md)
 
+### Validators（自動化驗證工具｜V1.1 標竿回寫新增）
+- `validators/validate_nlp_unit.py` — 全自動檢查 YAML frontmatter、全庫唯一檔名、0 截斷、0 頁尾亂碼、0 斷裂 wikilink、12 章講義／20 TD／D06–D12／15 維 QA 完整性，以及分鐘級教案加總誤差 0。
+
+### Golden Samples 標竿示範基準（Batch 0 已建置）
+- 標竿總驗收、受控試教包與回寫報告：[[NLP GS-00｜Golden Samples 總驗收、受控試教包與系統回寫報告]]
+- 動態進度總控與 Batch 1 藍圖：[[NLP 09｜研發進度動態總控表與 Batch 1 啟動藍圖]]
+- 三類標竿範例：`M01-U01`（基礎知識型）、`M04-U01`（微技能技術群）、`M06-U02`（完整技術操作型）。
+
 ---
 
 ## 二、不可妥協的五大執行紅線
