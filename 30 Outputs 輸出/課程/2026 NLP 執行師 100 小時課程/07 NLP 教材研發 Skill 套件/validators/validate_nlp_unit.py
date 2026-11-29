@@ -103,9 +103,10 @@ def validate_course(vault: pathlib.Path, course_root: pathlib.Path):
                 if uid in UNIT_BUDGETS:
                     rows = []
                     for line in txt.splitlines():
+                        sline = line.strip()
                         rm = re.match(
-                            r"^\|\s*(\d{2,3}[–\-~]\d{2,3})\s*\|\s*(\d+)\s*\|\s*([^|]+)\|\s*([TDPFA])\s*\|",
-                            line.strip(),
+                            r"^(?:\|\s*)?(\d{2,3}[–\-~]\d{2,3})(?:\s*\|\s*|\t)(\d+)(?:\s*\|\s*|\t)([^|\t]+)(?:\s*\|\s*|\t)([TDPFA])(?:\s*\||\t|$)",
+                            sline,
                         )
                         if rm:
                             rows.append((rm.group(1), int(rm.group(2)), rm.group(4)))
