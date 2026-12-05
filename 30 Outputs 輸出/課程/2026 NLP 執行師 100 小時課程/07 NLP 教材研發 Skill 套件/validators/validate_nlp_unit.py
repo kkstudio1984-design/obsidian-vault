@@ -31,6 +31,14 @@ UNIT_BUDGETS = {
     "M03-U03": {"T": 10, "D": 15, "P": 60, "F": 10, "A": 5, "TOTAL": 100},
     "M03-U04": {"T": 10, "D": 10, "P": 45, "F": 10, "A": 5, "TOTAL": 80},
     "M04-U01": {"T": 25, "D": 15, "P": 70, "F": 10, "A": 0, "TOTAL": 120},
+    "M04-U02": {"T": 20, "D": 15, "P": 70, "F": 10, "A": 5, "TOTAL": 120},
+    "M04-U03": {"T": 20, "D": 15, "P": 70, "F": 10, "A": 5, "TOTAL": 120},
+    "M04-U04": {"T": 30, "D": 10, "P": 65, "F": 10, "A": 5, "TOTAL": 120},
+    "M04-U05": {"T": 30, "D": 15, "P": 60, "F": 10, "A": 5, "TOTAL": 120},
+    "M04-U06": {"T": 20, "D": 25, "P": 55, "F": 15, "A": 5, "TOTAL": 120},
+    "M05-U01": {"T": 20, "D": 15, "P": 75, "F": 10, "A": 0, "TOTAL": 120},
+    "M05-U02": {"T": 15, "D": 15, "P": 75, "F": 10, "A": 5, "TOTAL": 120},
+    "M05-U03": {"T": 25, "D": 20, "P": 60, "F": 10, "A": 5, "TOTAL": 120},
     "M06-U02": {"T": 15, "D": 25, "P": 90, "F": 15, "A": 5, "TOTAL": 150},
 }
 
@@ -108,8 +116,14 @@ def validate_course(vault: pathlib.Path, course_root: pathlib.Path):
                             r"^(?:\|\s*)?(\d{2,3}[–\-~]\d{2,3})(?:\s*\|\s*|\t)(\d+)(?:\s*\|\s*|\t)([^|\t]+)(?:\s*\|\s*|\t)([TDPFA])(?:\s*\||\t|$)",
                             sline,
                         )
+                        rm_alt = re.match(
+                            r"^(?:\|\s*)?(\d{2,3}[–\-~]\d{2,3})(?:\s*\|\s*|\t)(\d+)(?:\s*\|\s*|\t)([TDPFA])(?:\s*\|\s*|\t)([^|\t]+)(?:\s*\||\t|$)",
+                            sline,
+                        )
                         if rm:
                             rows.append((rm.group(1), int(rm.group(2)), rm.group(4)))
+                        elif rm_alt:
+                            rows.append((rm_alt.group(1), int(rm_alt.group(2)), rm_alt.group(3)))
                     by_cat = {"T": 0, "D": 0, "P": 0, "F": 0, "A": 0}
                     for _, mins, cat in rows:
                         by_cat[cat] += mins
