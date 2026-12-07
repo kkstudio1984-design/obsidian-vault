@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新手上路與 TA 套用指南｜2026 NLP 執行師 100 小時課程</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --accent: #059669;
+      --accent-light: #ecfdf5;
+      --warn: #d97706;
+      --warn-light: #fffbeb;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 24px 18px 64px; }
+    header.hero {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 32px rgba(79, 70, 229, 0.25);
+      margin-bottom: 28px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    header.hero h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.3; }
+    header.hero p { margin: 0; opacity: 0.92; max-width: 780px; font-size: 15.5px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(6px);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-box .num { font-size: 22px; font-weight: 800; }
+    .stat-box .lbl { font-size: 12.5px; opacity: 0.88; }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(246, 248, 251, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 10px 0;
+    }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all .15s;
+    }
+    .nav-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 8px; font-size: 21px; display: flex; align-items: center; gap: 8px; }
+    .sub { color: var(--muted); font-size: 14.5px; margin: 0 0 20px; }
+
+    .five-kit {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+    }
+    .kit-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fafbff;
+    }
+    .kit-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .kit-item h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .kit-item p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* TA Adapter */
+    .ta-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    label.field-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+    }
+    .custom-ta-row { display: none; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .custom-ta-row.show { display: grid; }
+    @media (max-width: 680px) { .custom-ta-row.show { grid-template-columns: 1fr; } }
+
+    .ta-result {
+      border: 2px solid #c7d2fe;
+      background: #fcfdff;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .ta-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .ta-title { font-size: 18px; font-weight: 800; color: #312e81; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .pill-indigo { background: var(--primary-light); color: var(--primary); }
+    .pill-green { background: var(--accent-light); color: var(--accent); }
+    .pill-amber { background: var(--warn-light); color: var(--warn); }
+    .pill-red { background: var(--danger-light); color: var(--danger); }
+
+    .rec-units { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 14px 0; }
+    .rec-card {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .rec-card strong { color: var(--primary); }
+    .alert-box {
+      border-left: 4px solid var(--warn);
+      background: var(--warn-light);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin: 14px 0;
+    }
+    .prompt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      margin-top: 10px;
+      position: relative;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #4338ca; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+    /* 5-step SOP */
+    .sop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .sop-step { border-top: 4px solid var(--accent); background: #f8fafc; padding: 14px; border-radius: 10px; }
+    .sop-step .step-tag { font-size: 12px; font-weight: 800; color: var(--accent); }
+    .sop-step h4 { margin: 4px 0 6px; font-size: 15px; }
+    .sop-step p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Explorer */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .filter-bar select, .filter-bar input { max-width: 240px; }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+    .unit-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .unit-card:hover { border-color: #a5b4fc; }
+    .unit-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .unit-id { font-weight: 800; color: var(--primary); font-size: 14px; }
+    .unit-title { font-weight: 700; font-size: 15px; margin: 2px 0 6px; }
+    .unit-meta { font-size: 12.5px; color: var(--muted); }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fff;
+      padding: 10px 18px; border-radius: 10px; font-size: 13.5px; opacity: 0; pointer-events: none;
+      transition: opacity .2s; z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div class="hero-badge">Obsidian 知識庫快速上手指南｜55 單元全課綱完稿版</div>
+    <h1>2026 NLP 執行師 100 小時培訓課程｜新手上路與 TA 套用系統</h1>
+    <p>這套 572 萬字資料庫不是只能「看概念」的電子書，而是一整套可直接開班、可拆解、可依你的培訓對象（TA）客製化的教學作戰庫。透過本頁，你可以在 3 分鐘內找到需要的教材、避開安全紅線，並一鍵產出專屬 TA 改寫指令。</p>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="num">12 模組 / 55 單元</div><div class="lbl">100% 滿編完稿（0 缺漏）</div></div>
+      <div class="stat-box"><div class="num">6,000 分鐘</div><div class="lbl">100 小時精準配比（誤差 0）</div></div>
+      <div class="stat-box"><div class="num">309 份筆記</div><div class="lbl">約 572 萬字・自動驗證 0 錯誤</div></div>
+      <div class="stat-box"><div class="num">5 份 / 單元</div><div class="lbl">講義・教案・檢核・交接・QA</div></div>
+    </div>
+  </header>
+
+  <nav class="nav-pills">
+    <a class="nav-pill" href="#what-inside">① 裡面裝了什麼</a>
+    <a class="nav-pill" href="#ta-adapter">② TA 套用配比器（核心工具）</a>
+    <a class="nav-pill" href="#sop">③ 套用到 TA 的 5 步驟</a>
+    <a class="nav-pill" href="#explorer">④ 55 單元檢索地圖</a>
+  </nav>
+
+  <section id="what-inside" class="card">
+    <h2>① 除了教概念，這套 572 萬字還裝了什麼？</h2>
+    <p class="sub">每個單元資料夾內都配備標準化「5 份一套」交付物，直接支援備課、講課、助教督導與品管：</p>
+    <div class="five-kit">
+      <div class="kit-item">
+        <span class="kit-num">檔案 1</span>
+        <h3>學員正式講義與知識底稿</h3>
+        <p>完整 12 章架構：白話原理、生活案例、常見誤區防呆、倫理界線、課堂微練習與課後遷移任務。</p>
+      </div>
+      <div class="kit-item">
+        <span class="kit-num">檔案 2</span>
+        <h3>講師授課手冊／教案</h3>
+        <p>7 環節 SOP 與安全卡、`TD01–TD20` 教案、<strong>誤差 0 分鐘的分鐘表</strong>，以及完整示範逐字稿與糾錯話術。</p>
+      </div>
+      <div class="kit-item">
+        <span class="kit-num">檔案 3</span>
+        <h3>實操檢核評量與工具組</h3>
+        <p>10+ 項可觀察行為檢核表、助教 `L0–L3` 分級介入指導表、`Level 1–5` 評量規準與下單元預習。</p>
+      </div>
+      <div class="kit-item">
+        <span class="kit-num">檔案 4</span>
+        <h3>跨視窗交接 Handoff</h3>
+        <p>13 欄位單元快速摘要卡：先備條件、時數結構、安全紅線一目了然，3 分鐘完成交接備課。</p>
+      </div>
+      <div class="kit-item">
+        <span class="kit-num">檔案 5</span>
+        <h3>15 維度獨立 QA 報告</h3>
+        <p>`QA01–QA15` 逐項品管審查與紅線抽檢，誠實標示 `［待確認］` 項目與試教放行建議。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ta-adapter" class="card">
+    <h2>② 🎯 TA（培訓對象）實戰套用配比器</h2>
+    <p class="sub">選擇你負責培訓的對象與可用時數，系統立即為你挑出最合適的單元模組、提醒安全紅線，並產生「AI 改寫／備課提示詞」。</p>
+
+    <div class="ta-controls">
+      <div>
+        <label class="field-label" for="taSelect">1. 你的培訓對象（TA）</label>
+        <select id="taSelect">
+          <option value="mgr">企業主管／HR／團隊帶領者</option>
+          <option value="sales">業務／顧問／高互動服務業</option>
+          <option value="coach">講師／教練／助人工作者</option>
+          <option value="self">一般學員／個人成長與情緒自我覺察</option>
+          <option value="custom">自訂 TA（手動輸入族群與目標）</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="durSelect">2. 你手邊的培訓時間</label>
+        <select id="durSelect">
+          <option value="3h">3 小時精華工作坊（1–2 核心單元）</option>
+          <option value="6h" selected>1 日 6 小時實戰班（3–4 單元組合）</option>
+          <option value="12h">2 日 12 小時深度營（6–7 單元完整演練）</option>
+          <option value="100h">完整 100 小時執行師班（全 12 模組 55 單元）</option>
+        </select>
+      </div>
+      <div id="customTaRow" class="custom-ta-row">
+        <div>
+          <label class="field-label" for="customTaName">自訂 TA 名稱（例：新手護理師／門市店長）</label>
+          <input id="customTaName" type="text" placeholder="輸入你的培訓對象..." value="新手門市店長" />
+        </div>
+        <div>
+          <label class="field-label" for="customTaGoal">最想解決的現場痛點（例：跨世代溝通卡關）</label>
+          <input id="customTaGoal" type="text" placeholder="輸入核心培訓目標..." value="處理客訴情緒與帶動新人穩定度" />
+        </div>
+      </div>
+    </div>
+
+    <div id="taResult" class="ta-result"></div>
+  </section>
+
+  <section id="sop" class="card">
+    <h2>③ 📋 將教材套用到自己 TA 的 5 步驟 SOP</h2>
+    <p class="sub">不要從頭重寫！用這 5 個步驟，15 分鐘就能把現成教材改造成你的 TA 專屬版本：</p>
+    <div class="sop-grid">
+      <div class="sop-step">
+        <div class="step-tag">STEP 01</div>
+        <h4>鎖定 2–4 個單元</h4>
+        <p>從上方 TA 配比器挑出單元，務必先確認該單元的<strong>強制先備</strong>是否需要前置補充（如先講 VAKOG 與親和）。</p>
+      </div>
+      <div class="sop-step">
+        <div class="step-tag">STEP 02</div>
+        <h4>先看 Handoff 與 QA</h4>
+        <p>打開該單元的 `Handoff` 與 `獨立QA報告`，確認安全門檻（`G1–G6`）與是否有 `［待確認］` 替代規範。</p>
+      </div>
+      <div class="sop-step">
+        <div class="step-tag">STEP 03</div>
+        <h4>只抽換「案例與演練題」</h4>
+        <p>保留技術 7 環節與架構不動，僅把 `學員講義` 與 `講師示範逐字稿` 裡的對話案例換成你的 TA 日常情境。</p>
+      </div>
+      <div class="sop-step">
+        <div class="step-tag">STEP 04</div>
+        <h4>按比例微調分鐘表</h4>
+        <p>依 `TD01–TD20` 講師教案的分鐘表調整總時數，注意：<strong>不可只講理論不留實操（P）時間</strong>。</p>
+      </div>
+      <div class="sop-step">
+        <div class="step-tag">STEP 05</div>
+        <h4>帶檢核表上場驗收</h4>
+        <p>列印或平板開啟 `實操檢核評量` 裡的「可觀察行為表」與 `L0–L3 督導表`，確保現場不走偏、不越界。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="explorer" class="card">
+    <h2>④ 🗂️ 全課程 55 單元互動檢索地圖</h2>
+    <p class="sub">快速搜尋任何技術、查看時間預算與安全門檻，並一鍵複製 Obsidian 筆記搜尋關鍵字。</p>
+    <div class="filter-bar">
+      <select id="modFilter">
+        <option value="ALL">全部 12 模組（55 單元）</option>
+        <option value="M01">M01 基礎思維與自我覺察（3）</option>
+        <option value="M02">M02 感官表徵與觀察能力（4）</option>
+        <option value="M03">M03 親和建立與互動協調（4）</option>
+        <option value="M04">M04 語言模式與精準溝通（6）</option>
+        <option value="M05">M05 思維層次與教練式提問（3）</option>
+        <option value="M06">M06 心錨與狀態管理（5）</option>
+        <option value="M07">M07 次感元與內在表徵（5）</option>
+        <option value="M08">M08 換框、信念與價值觀（6）</option>
+        <option value="M09">M09 感知位置與系統觀點（3）</option>
+        <option value="M10">M10 目標設定、策略與卓越建模（7）</option>
+        <option value="M11">M11 時間線與內在部分工作（5）</option>
+        <option value="M12">M12 綜合技術與實務應用（4）</option>
+      </select>
+      <select id="statusFilter">
+        <option value="ALL">全部狀態</option>
+        <option value="CORE">已核准常規單元</option>
+        <option value="TBC">含［待確認］標記單元</option>
+        <option value="GS">標竿示範 Golden Sample</option>
+      </select>
+      <input id="kwFilter" type="text" placeholder="搜尋關鍵字（如：心錨、提問、換框、G6）..." />
+    </div>
+    <div id="unitCount" class="sub" style="margin-bottom:12px;"></div>
+    <div id="unitGrid" class="unit-grid"></div>
+  </section>
+</div>
+
+<div id="toast" class="toast">已複製到剪貼簿！</div>
+
+<script>
+const UNITS = [
+  {id:"M01-U01", mod:"M01", title:"NLP 思維、假設前提與溝通模型", min:100, tdpfa:"T30/D15/P45/F10/A0", gate:"G0-G1", gs:true, tbc:false, kw:"假設前提 溝通模型 地圖非疆域 標竿"},
+  {id:"M01-U02", mod:"M01", title:"結合與抽離", min:80, tdpfa:"T10/D10/P45/F10/A5", gate:"G1-G2", gs:false, tbc:false, kw:"第一身 抽離 情緒調節"},
+  {id:"M01-U03", mod:"M01", title:"COACH 與 CRASH 及原型能量", min:120, tdpfa:"T20/D20/P60/F15/A5", gate:"G1-G2", gs:false, tbc:false, kw:"COACH CRASH 狀態覺察"},
+  {id:"M02-U01", mod:"M02", title:"VAKOG 與感官語言", min:80, tdpfa:"T20/D10/P45/F5/A0", gate:"G0-G1", gs:false, tbc:false, kw:"視覺 聽覺 觸覺 感官表徵"},
+  {id:"M02-U02", mod:"M02", title:"感官敏銳度與校準", min:100, tdpfa:"T10/D15/P60/F10/A5", gate:"G1", gs:false, tbc:false, kw:"校準 觀察 微表情 呼吸"},
+  {id:"M02-U03", mod:"M02", title:"BAGEL 與行為觀察", min:100, tdpfa:"T20/D10/P60/F5/A5", gate:"G1", gs:false, tbc:false, kw:"BAGEL 眼動線索 觀察"},
+  {id:"M02-U04", mod:"M02", title:"感官轉譯與表徵重疊", min:80, tdpfa:"T10/D15/P45/F5/A5", gate:"G1", gs:false, tbc:false, kw:"跨感官 轉譯 溝通"},
+  {id:"M03-U01", mod:"M03", title:"OPENING 親和建立", min:90, tdpfa:"T15/D15/P50/F10/A0", gate:"G1", gs:false, tbc:false, kw:"親和感 Rapport 開場"},
+  {id:"M03-U02", mod:"M03", title:"同步映照與交叉同步", min:90, tdpfa:"T10/D15/P55/F5/A5", gate:"G1", gs:false, tbc:false, kw:"Pacing 映照 肢體 語速"},
+  {id:"M03-U03", mod:"M03", title:"跟隨與引導", min:100, tdpfa:"T10/D15/P60/F10/A5", gate:"G1", gs:false, tbc:false, kw:"Pace and Lead 引導 協調"},
+  {id:"M03-U04", mod:"M03", title:"回溯覆述與親和修復", min:80, tdpfa:"T10/D10/P45/F10/A5", gate:"G1", gs:false, tbc:false, kw:"Backtrack 覆述 修復關係"},
+  {id:"M04-U01", mod:"M04", title:"後設模式資訊刪減與具體化", min:120, tdpfa:"T25/D15/P70/F10/A0", gate:"G1", gs:true, tbc:false, kw:"Meta Model 刪減 具體化 提問 標竿"},
+  {id:"M04-U02", mod:"M04", title:"後設模式推論因果與價值判斷", min:120, tdpfa:"T20/D15/P70/F10/A5", gate:"G1", gs:false, tbc:false, kw:"讀心術 因果 複合等同"},
+  {id:"M04-U03", mod:"M04", title:"後設模式概化限制與預設", min:120, tdpfa:"T20/D15/P70/F10/A5", gate:"G1", gs:false, tbc:false, kw:"應該 必須 可能性 預設"},
+  {id:"M04-U04", mod:"M04", title:"米爾頓模式開放及間接語言", min:120, tdpfa:"T30/D10/P65/F10/A5", gate:"G2", gs:false, tbc:false, kw:"Milton Model 隱喻 開放語言"},
+  {id:"M04-U05", mod:"M04", title:"語言歧義隱喻及語言倫理", min:120, tdpfa:"T30/D15/P60/F10/A5", gate:"G2", gs:false, tbc:false, kw:"歧義 隱喻 倫理 反操控"},
+  {id:"M04-U06", mod:"M04", title:"跟隨引導及語言整合", min:120, tdpfa:"T20/D25/P55/F15/A5", gate:"G2", gs:false, tbc:false, kw:"語言整合 對話引導"},
+  {id:"M05-U01", mod:"M05", title:"上堆下切與橫切", min:120, tdpfa:"T20/D15/P75/F10/A0", gate:"G1", gs:false, tbc:false, kw:"Chunking 歸類 抽象 具體"},
+  {id:"M05-U02", mod:"M05", title:"正向意圖結果與資源導向", min:120, tdpfa:"T15/D15/P75/F10/A5", gate:"G1", gs:false, tbc:false, kw:"正向意圖 Outcome 資源"},
+  {id:"M05-U03", mod:"M05", title:"多層次提問與後設程式", min:120, tdpfa:"T25/D20/P60/F10/A5", gate:"G1", gs:false, tbc:false, kw:"Meta Programs 趨近避開 內外在參照"},
+  {id:"M06-U01", mod:"M06", title:"狀態管理資源提取及中斷狀態", min:90, tdpfa:"T15/D15/P50/F10/A0", gate:"G2", gs:false, tbc:false, kw:"State Break 資源提取 狀態"},
+  {id:"M06-U02", mod:"M06", title:"基礎心錨與自我心錨", min:150, tdpfa:"T15/D25/P90/F15/A5", gate:"G2", gs:true, tbc:false, kw:"Anchoring 心錨 自我心錨 標竿"},
+  {id:"M06-U03", mod:"M06", title:"疊加心錨", min:110, tdpfa:"T10/D20/P65/F10/A5", gate:"G2", gs:false, tbc:false, kw:"Stacking Anchors 心錨"},
+  {id:"M06-U04", mod:"M06", title:"連鎖心錨與心錨消融", min:130, tdpfa:"T10/D25/P80/F10/A5", gate:"G2-G3", gs:false, tbc:false, kw:"Chaining Collapsing 心錨"},
+  {id:"M06-U05", mod:"M06", title:"卓越圈與空間心錨", min:120, tdpfa:"T10/D20/P75/F10/A5", gate:"G2", gs:false, tbc:false, kw:"Circle of Excellence 卓越圈"},
+  {id:"M07-U01", mod:"M07", title:"次感元提取與 VAK 特徵探索", min:120, tdpfa:"T15/D15/P75/F15/A0", gate:"G2", gs:false, tbc:false, kw:"Submodalities 次感元"},
+  {id:"M07-U02", mod:"M07", title:"對比分析與關鍵次感元", min:100, tdpfa:"T10/D15/P60/F10/A5", gate:"G2", gs:false, tbc:false, kw:"Contrastive Analysis 驅動次感元"},
+  {id:"M07-U03", mod:"M07", title:"次感元映射", min:120, tdpfa:"T10/D20/P75/F10/A5", gate:"G2", gs:false, tbc:false, kw:"Mapping Across 次感元轉換"},
+  {id:"M07-U04", mod:"M07", title:"Swish 與內在對話", min:130, tdpfa:"T10/D25/P80/F10/A5", gate:"G2-G3", gs:false, tbc:false, kw:"Swish 呼嘯模式 習慣調整"},
+  {id:"M07-U05", mod:"M07", title:"次感元信念探索與延伸技術辨識", min:130, tdpfa:"T20/D20/P70/F15/A5", gate:"G5", gs:false, tbc:false, kw:"知識限定 安全辨識 信念"},
+  {id:"M08-U01", mod:"M08", title:"情境換框與意義換框", min:120, tdpfa:"T15/D20/P70/F10/A5", gate:"G1", gs:false, tbc:false, kw:"Reframing 換框 視角"},
+  {id:"M08-U02", mod:"M08", title:"六步換框［待確認］", min:120, tdpfa:"T10/D20/P75/F10/A5", gate:"G2-G4", gs:false, tbc:true, kw:"Six-Step Reframing 正向意圖"},
+  {id:"M08-U03", mod:"M08", title:"信念探索與假如框架", min:100, tdpfa:"T15/D15/P55/F10/A5", gate:"G1-G2", gs:false, tbc:false, kw:"As-If Frame 信念探索"},
+  {id:"M08-U04", mod:"M08", title:"價值觀提取、排序與具體化", min:120, tdpfa:"T15/D20/P70/F10/A5", gate:"G1-G2", gs:false, tbc:false, kw:"Values 價值觀 動機"},
+  {id:"M08-U05", mod:"M08", title:"邏輯層次與信念改變循環［待確認］", min:120, tdpfa:"T20/D20/P60/F15/A5", gate:"G1-G4", gs:false, tbc:true, kw:"Logical Levels 邏輯層次"},
+  {id:"M08-U06", mod:"M08", title:"十四種回應術［待確認］", min:140, tdpfa:"T45/D15/P60/F15/A5", gate:"G1-G4", gs:false, tbc:true, kw:"Sleight of Mouth 回應術 語言換框"},
+  {id:"M09-U01", mod:"M09", title:"第一、第二及第三感知位置", min:120, tdpfa:"T10/D20/P75/F10/A5", gate:"G1-G2", gs:false, tbc:false, kw:"Perceptual Positions 同理心 抽離"},
+  {id:"M09-U02", mod:"M09", title:"三位置整合及感知位置協調", min:140, tdpfa:"T15/D20/P85/F15/A5", gate:"G2", gs:false, tbc:false, kw:"人際衝突 溝通協調"},
+  {id:"M09-U03", mod:"M09", title:"系統觀點、關係換框與整體平衡", min:100, tdpfa:"T20/D15/P50/F10/A5", gate:"G1-G4", gs:false, tbc:true, kw:"Ecology 整體平衡 系統觀點"},
+  {id:"M10-U01", mod:"M10", title:"PESMART、良好目標及整體平衡", min:95, tdpfa:"T15/D15/P55/F5/A5", gate:"G1", gs:false, tbc:false, kw:"Well-Formed Outcome 目標設定"},
+  {id:"M10-U02", mod:"M10", title:"TOTE、策略提取與編碼［部分待確認］", min:85, tdpfa:"T15/D10/P45/F10/A5", gate:"G1-G4", gs:false, tbc:true, kw:"TOTE 策略"},
+  {id:"M10-U03", mod:"M10", title:"策略設計、建立與未來預演", min:80, tdpfa:"T10/D15/P45/F5/A5", gate:"G1", gs:false, tbc:false, kw:"Future Pacing 未來預演"},
+  {id:"M10-U04", mod:"M10", title:"動機、決策及學習策略", min:80, tdpfa:"T10/D15/P45/F5/A5", gate:"G1", gs:false, tbc:false, kw:"動機 決策 學習策略"},
+  {id:"M10-U05", mod:"M10", title:"迪士尼策略［待確認］", min:85, tdpfa:"T10/D15/P50/F5/A5", gate:"G1-G4", gs:false, tbc:true, kw:"Disney Strategy 夢想家 實踐家 批評家"},
+  {id:"M10-U06", mod:"M10", title:"卓越建模［待確認］", min:90, tdpfa:"T15/D15/P50/F5/A5", gate:"G1-G4", gs:false, tbc:true, kw:"Modeling 建模"},
+  {id:"M10-U07", mod:"M10", title:"SCORE 模型［待確認］", min:85, tdpfa:"T15/D15/P40/F10/A5", gate:"G1-G4", gs:false, tbc:true, kw:"SCORE 情境分析"},
+  {id:"M11-U01", mod:"M11", title:"時間線提取與時間表徵［待確認］", min:100, tdpfa:"T15/D15/P55/F10/A5", gate:"G2-G4", gs:false, tbc:true, kw:"Timeline 時間線"},
+  {id:"M11-U02", mod:"M11", title:"過去資源與未來時間線［待確認］", min:110, tdpfa:"T10/D20/P65/F10/A5", gate:"G2-G4", gs:false, tbc:true, kw:"資源 未來規劃"},
+  {id:"M11-U03", mod:"M11", title:"內在部分探索與協商", min:110, tdpfa:"T10/D20/P65/F10/A5", gate:"G2-G3", gs:false, tbc:false, kw:"Parts 內在需求衝突 協商"},
+  {id:"M11-U04", mod:"M11", title:"內在部分整合與自我整合［待確認］", min:120, tdpfa:"T25/D10/P65/F15/A5", gate:"G2-G4", gs:false, tbc:true, kw:"Visual Squash Ego Integrity 限制"},
+  {id:"M11-U05", mod:"M11", title:"歷史技術、延伸體系及安全辨識［待確認］", min:100, tdpfa:"T50/D10/P20/F10/A10", gate:"G5", gs:false, tbc:true, kw:"知識限定 轉介 高風險辨識"},
+  {id:"M12-U01", mod:"M12", title:"問題、狀態及人際案例整合", min:120, tdpfa:"T10/D20/P60/F25/A5", gate:"G1-G3", gs:false, tbc:false, kw:"案例整合 工具選擇"},
+  {id:"M12-U02", mod:"M12", title:"信念、職涯及目標案例整合", min:120, tdpfa:"T10/D20/P60/F25/A5", gate:"G1-G3", gs:false, tbc:false, kw:"職涯 目標整合"},
+  {id:"M12-U03", mod:"M12", title:"完整引導對話、工具選擇與倫理", min:120, tdpfa:"T15/D20/P55/F25/A5", gate:"G6", gs:false, tbc:false, kw:"知情同意 倫理 轉介"},
+  {id:"M12-U04", mod:"M12", title:"綜合實操考核", min:120, tdpfa:"T5/D5/P35/F15/A60", gate:"G6", gs:false, tbc:false, kw:"考核 結業 驗收"}
+];
+
+const TA_PRESETS = {
+  mgr: {
+    name: "企業主管／HR／團隊帶領者",
+    goal: "提升跨部門溝通、部屬一對一引導、衝突協調與目標共識",
+    picks: {
+      "3h": ["M04-U01", "M09-U01"],
+      "6h": ["M03-U04", "M04-U01", "M09-U01", "M10-U01"],
+      "12h": ["M03-U01", "M03-U04", "M04-U01", "M05-U01", "M08-U01", "M09-U02", "M10-U01"],
+      "100h": ["ALL"]
+    },
+    swapTip: "將講義裡的日常案例換成「績效面談、跨部門搶資源、新人帶教卡關、目標對齊會議」。",
+    redline: "主管對部屬存在權力關係！務必強調「後設模式提問不是審問」、「不可對部屬套用未經同意的隱晦誘導（M04-U04）或做深層情緒治療（M11）」。"
+  },
+  sales: {
+    name: "業務／顧問／高互動服務業",
+    goal: "快速建立客戶信任、精準聽懂背後需求、優雅化解價格與價值異議",
+    picks: {
+      "3h": ["M03-U02", "M04-U01"],
+      "6h": ["M02-U01", "M03-U02", "M03-U04", "M04-U01"],
+      "12h": ["M02-U01", "M02-U02", "M03-U02", "M03-U03", "M04-U01", "M05-U02", "M08-U01"],
+      "100h": ["ALL"]
+    },
+    swapTip: "將練習劇本換成「客戶說太貴了（複合等同／刪減）、客戶猶豫不決（後設程式與價值觀）、線上／門市破冰同步」。",
+    redline: "嚴禁將「同步映照（M03-U02）」與「米爾頓模式（M04-U04）」教成操縱或強迫成交話術；必須納入整體平衡（Ecology）與雙贏倫理。"
+  },
+  coach: {
+    name: "講師／教練／助人工作者",
+    goal: "掌握系統化引導結構、狀態管理、多層次提問與高安全專業界線",
+    picks: {
+      "3h": ["M05-U01", "M06-U02"],
+      "6h": ["M04-U01", "M05-U02", "M06-U02", "M09-U02"],
+      "12h": ["M01-U03", "M04-U01", "M05-U03", "M06-U02", "M08-U04", "M09-U02", "M12-U03"],
+      "100h": ["ALL"]
+    },
+    swapTip: "聚焦「講師示範逐字稿」與「助教 L0–L3 督導表」，練習如何辨識個案超出教育範圍並啟動安全停止或轉介（M12-U03）。",
+    redline: "嚴守 G0–G6 安全門檻：區分教育性探索與心理治療；標註［待確認］的單元（如 M11-U04 Ego Integrity）在正式審定前不可做實操考核。"
+  },
+  self: {
+    name: "一般學員／個人成長與自我覺察",
+    goal: "調節日常壓力情緒、看清內在卡點、設定做得到的個人目標",
+    picks: {
+      "3h": ["M01-U02", "M06-U02"],
+      "6h": ["M01-U02", "M06-U02", "M08-U01", "M10-U01"],
+      "12h": ["M01-U01", "M01-U02", "M06-U01", "M06-U02", "M07-U02", "M08-U01", "M10-U01"],
+      "100h": ["ALL"]
+    },
+    swapTip: "只抽取每個單元的《學員正式講義與知識底稿》，將練習聚焦於低強度日常事件（拖延、簡報緊張、習慣調整）。",
+    redline: "自我練習只限低強度日常困擾（G1–G2）；遇到重大創傷、長期焦慮或臨床症狀，應立刻停止自我操作並尋求專業心理／醫療支持。"
+  }
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function copyText(txt, label) {
+  navigator.clipboard.writeText(txt).then(() => showToast(label || "已複製到剪貼簿！"));
+}
+
+function renderTA() {
+  const taKey = document.getElementById("taSelect").value;
+  const durKey = document.getElementById("durSelect").value;
+  const customRow = document.getElementById("customTaRow");
+  customRow.classList.toggle("show", taKey === "custom");
+
+  let preset = TA_PRESETS[taKey];
+  let taName = preset ? preset.name : (document.getElementById("customTaName").value.trim() || "自訂培訓對象");
+  let taGoal = preset ? preset.goal : (document.getElementById("customTaGoal").value.trim() || "提升實務溝通與自我狀態管理能力");
+  let picks = preset ? preset.picks[durKey] : TA_PRESETS.mgr.picks[durKey];
+  let swapTip = preset ? preset.swapTip : `將教材中的示範案例與角色扮演情境，全面抽換為「${taName}」日常最常遇到的真實場景（目標：${taGoal}）。`;
+  let redline = preset ? preset.redline : "請嚴守 G1–G6 安全門檻：限低強度日常議題，不進行心理治療或臨床診斷，並避開尚未審定之［待確認］高風險操作。";
+
+  let unitObjs = picks[0] === "ALL" ? UNITS : picks.map(id => UNITS.find(u => u.id === id)).filter(Boolean);
+  let totalMin = unitObjs.reduce((s, u) => s + u.min, 0);
+  let unitIdsStr = picks[0] === "ALL" ? "M01–M12 全 55 單元" : unitObjs.map(u => `${u.id}（${u.title}）`).join("、");
+
+  let promptText = `你現在是「2026 NLP 執行師 100 小時課程」的教學轉化講師。
+我要將這套教材套用到我負責培訓的目標對象（TA）：
+- 目標對象（TA）：${taName}
+- 核心培訓目標：${taGoal}
+- 預計授課規模：${durKey === "100h" ? "完整 100 小時培訓班" : durKey.replace("h"," 小時課程")}
+- 選定參考單元：${unitIdsStr}
+
+請協助我執行以下轉化（無須重新發明理論，保留原教材的 7 環節 SOP 與 G0–G6 安全紅線）：
+1. 僅抽取選定單元中的《講師授課手冊》與《學員正式講義》，將其中的對話案例、演練情境與作業，改寫成「${taName}」聽得懂、馬上用得到的實戰場景。
+2. 依我的可用時數濃縮或重新分配「T（理論）／D（示範）／P（實操）／F（督導）／A（檢核）」分鐘表，務必保留足夠的實操時間。
+3. 幫我標出針對「${taName}」授課時最容易踩到的倫理或權力界線提醒，以及現場助教要觀察的 5 個關鍵檢核行為。`;
+
+  let cardsHtml = picks[0] === "ALL"
+    ? `<div class="rec-card"><strong>完整 12 模組／55 單元（6,000 分鐘）</strong><div class="unit-meta">請直接依 <code>00 課程總控中心/NLP MASTER-005｜開班執行表與講師RunSheet.md</code> 的 10 週 20 教學日排程執行。</div></div>`
+    : unitObjs.map(u => `
+      <div class="rec-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${u.id}</strong>
+          <span class="pill pill-indigo">原編 ${u.min}m · ${u.gate}</span>
+        </div>
+        <div style="font-weight:700;margin:4px 0;">${u.title}</div>
+        <div class="unit-meta">節奏：${u.tdpfa} ${u.tbc ? "｜⚠️ 含［待確認］替代版" : ""}</div>
+      </div>`).join("");
+
+  document.getElementById("taResult").innerHTML = `
+    <div class="ta-header">
+      <div class="ta-title">為「${taName}」推薦的教材抽取方案</div>
+      <div>
+        <span class="pill pill-green">原教材總時數參考：${totalMin} 分鐘</span>
+        <span class="pill pill-amber">可依實際時數比例縮放</span>
+      </div>
+    </div>
+    <p style="margin:0 0 10px;font-size:14px;"><strong>培訓對焦：</strong>${taGoal}</p>
+    <div class="rec-units">${cardsHtml}</div>
+    <p style="margin:10px 0 6px;font-size:14px;"><strong>💡 案例抽換建議：</strong>${swapTip}</p>
+    <div class="alert-box"><strong>🛡️ TA 專屬安全紅線提醒：</strong>${redline}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+      <strong style="font-size:14px;">📋 一鍵複製「AI 幫我改寫給這群 TA」提示詞：</strong>
+      <button class="btn" onclick="copyPrompt()">複製提示詞</button>
+    </div>
+    <div id="generatedPrompt" class="prompt-box"></div>
+  `;
+  document.getElementById("generatedPrompt").textContent = promptText;
+}
+
+window.copyPrompt = function() {
+  copyText(document.getElementById("generatedPrompt").textContent, "已複製 TA 改寫提示詞！可直接貼給 AI 使用");
+};
+
+function renderExplorer() {
+  const mod = document.getElementById("modFilter").value;
+  const st = document.getElementById("statusFilter").value;
+  const kw = document.getElementById("kwFilter").value.trim().toLowerCase();
+
+  const filtered = UNITS.filter(u => {
+    if (mod !== "ALL" && u.mod !== mod) return false;
+    if (st === "CORE" && u.tbc) return false;
+    if (st === "TBC" && !u.tbc) return false;
+    if (st === "GS" && !u.gs) return false;
+    if (kw) {
+      const hay = `${u.id} ${u.title} ${u.gate} ${u.kw}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("unitCount").textContent = `顯示 ${filtered.length} / 55 個單元（共 ${filtered.reduce((a,b)=>a+b.min,0)} 分鐘）`;
+  document.getElementById("unitGrid").innerHTML = filtered.map(u => {
+    const badges = [
+      `<span class="pill pill-indigo">${u.min}m (${u.tdpfa})</span>`,
+      `<span class="pill pill-green">${u.gate}</span>`,
+      u.gs ? `<span class="pill pill-amber">⭐ 標竿 GS</span>` : "",
+      u.tbc ? `<span class="pill pill-red">［待確認］</span>` : ""
+    ].join(" ");
+    const searchKey = `NLP ${u.id}｜`;
+    return `
+      <div class="unit-card">
+        <div>
+          <div class="unit-top">
+            <span class="unit-id">${u.id}</span>
+            <div>${badges}</div>
+          </div>
+          <div class="unit-title">${u.title}</div>
+          <div class="unit-meta">關鍵字：${u.kw}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1f5f9;padding-top:8px;">
+          <span class="unit-meta">內含 5 份標準文件</span>
+          <button class="btn btn-outline" onclick="copyText('${searchKey}','已複製「${searchKey}」— 請在 Obsidian 按 Ctrl+O 貼上搜尋')">複製 Obsidian 搜尋碼</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+["taSelect","durSelect","customTaName","customTaGoal"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderTA);
+  document.getElementById(id).addEventListener("change", renderTA);
+});
+["modFilter","statusFilter","kwFilter"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderExplorer);
+  document.getElementById(id).addEventListener("change", renderExplorer);
+});
+
+renderTA();
+renderExplorer();
+</script>
+</body>
+</html>
