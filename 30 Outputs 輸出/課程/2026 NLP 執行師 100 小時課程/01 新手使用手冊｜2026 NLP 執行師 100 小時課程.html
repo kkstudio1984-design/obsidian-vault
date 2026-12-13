@@ -267,6 +267,7 @@
     <a class="nav-pill" href="#ta-adapter">② TA 套用配比器（核心工具）</a>
     <a class="nav-pill" href="#sop">③ 套用到 TA 的 5 步驟</a>
     <a class="nav-pill" href="#explorer">④ 55 單元檢索地圖</a>
+    <a class="nav-pill" href="#ask-wangxing">⑤ 💬 問問忘形（Skill）</a>
   </nav>
 
   <section id="what-inside" class="card">
@@ -401,6 +402,40 @@
     </div>
     <div id="unitCount" class="sub" style="margin-bottom:12px;"></div>
     <div id="unitGrid" class="unit-grid"></div>
+  </section>
+
+  <section id="ask-wangxing" class="card">
+    <h2>⑤ 💬 問問忘形（忘形式教學法 V2.2 實戰 Skill）</h2>
+    <p class="sub">把「忘形式教學法（道・法・術・器・變 V2.2）」直接打包進儀表板：選好你卡關的情境，立即看離線實戰對策，並一鍵複製「問問忘形完整 Skill 提示詞」丟給任何 AI 幫你改教案、接球或拋光金句。</p>
+
+    <div class="ta-controls">
+      <div>
+        <label class="field-label" for="wxMode">1. 你想問忘形哪一類問題？</label>
+        <select id="wxMode">
+          <option value="lesson">教案設計與去說教轉化（X → O 雙路徑＋7 步決策）</option>
+          <option value="contrast">兩極對比板書／投影片設計（左習慣 × 右空間）</option>
+          <option value="rescue">現場棘手接球／救火（踢館、質疑、沉默、哽咽、縮時）</option>
+          <option value="copy">招生文案與金句拋光（去名詞刺點＋砍說明腔 3 刀）</option>
+          <option value="biz">商業策展與商品定位（三原型檢核＋消費者視角）</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="wxUnit">2. 對應單元或課程主題（選填）</label>
+        <input id="wxUnit" type="text" placeholder="例：M06-U02 基礎心錨，或 3.5h 職場溝通課" value="M06-U02 基礎心錨與自我心錨" />
+      </div>
+      <div style="grid-column: 1 / -1;">
+        <label class="field-label" for="wxQuestion">3. 你現在卡住的地方／想改寫的段落（可點下方快速範例）</label>
+        <textarea id="wxQuestion" rows="3" placeholder="貼上你想修改的教案段落、招生文案，或描述現場遇到的棘手狀況..."></textarea>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+          <button type="button" class="btn btn-outline" onclick="setWxPreset('lesson','M04-U01 後設模式','講完五種資訊刪減後，學員聽得懂但練習時不知道怎麼開口問，怎麼設計低門檻體驗？')">範例：去說教體驗設計</button>
+          <button type="button" class="btn btn-outline" onclick="setWxPreset('contrast','M01-U02 結合與抽離','想在白板畫出「情緒卡在裡面」和「抽離看事情」的兩極對比，但不想貼對錯標籤。')">範例：兩極對比板書</button>
+          <button type="button" class="btn btn-outline" onclick="setWxPreset('rescue','M06-U02 基礎心錨','現場有資深學員一直說「這個我以前學過了，可以跳過嗎？」而且時間只剩 40 分鐘。')">範例：踢館＋縮時救火</button>
+          <button type="button" class="btn btn-outline" onclick="setWxPreset('copy','2027 職場大人工作坊','幫我把「本課程協助學員進行情緒抽離與自我覺察的提升，建立正向溝通循環」改成忘形口語感。')">範例：金句去說明腔</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="wxResult" class="ta-result"></div>
   </section>
 </div>
 
@@ -646,8 +681,138 @@ function renderExplorer() {
   document.getElementById(id).addEventListener("change", renderExplorer);
 });
 
+const WX_SKILL_CORE = `【忘形式教學法（道・法・術・器・變）V2.2 核心規範】
+- 最高原則：當眼前的學員不需要忘形式教學時，你有能力不使用忘形式教學；方法服務學習，而非學習服務方法。
+- 設計前反套路三問：① 解決哪個具體學習障礙？ ② 拿掉後學習成果是否受影響？ ③ 有沒有更簡單自然安全的替代方式？
+- 教學身份界線：學習原理不複製特定人格；優先從「環境／行為／能力」出發再鬆動信念，嚴禁替學員定義「身份認同層」（不貼標籤）。
+- 上台兩句提醒：「不要講完，要讓他學會」「問完閉嘴，等他想完（呼吸兩次）」。
+- 極限縮時鐵律：砍自己的話（支線故事、延伸理論），不砍學員實操與呼吸時間；死守安全同意與 1 輪完整實操。
+- 兩極對比板書：左「原本的習慣（讓學員認出自己）」× 右「另一種可能（讓學員看見空間）」，不貼對錯標籤，中間距離讓學員自己走。
+- 五種 COACH 30 秒接球：① 邏輯魔人→還回判斷權 ② 踢館→區分看過 vs 做過 ③ 拯救者→收起建議改問不知答案的問題 ④ 沉默→改紙筆不逼開口 ⑤ 哽咽→降音量坐下不拍肩、還回停止權。
+- 語言金句工藝：替學員講出卡在心裡的大白話（兩極反轉／三拍子短句／去名詞生活刺點／留白收尾）；砍掉「的／之／與／進行／提升」、把「應該」換成「有沒有另一種可能」、超過 20 字拆兩句。
+- 紅隊終極檢核：「這個決定究竟增加了學員的自主性，還是增加了講師的重要性？」`;
+
+const WX_MODES = {
+  lesson: {
+    title: "教案設計與去說教轉化（X → O 雙路徑＋7 步決策）",
+    summary: "先定義學員心理卡關起點 X → 多出選擇的終點 O，再對齊 0 → 1 的 L3 行為目標；允許「零招牌動作」，只挑最少且有效的方法。",
+    checklist: [
+      "1. 先看人＆定 X → O：讓心理轉化優先於工具複雜度，遇抽象概念可用「生活物件 15 秒類比法」破題。",
+      "2. 診斷真實缺口：不知道（給資訊）／聽不懂（用對比）／做不到（示範＋回饋）／不敢做（理解顧慮）／沒資源（替代方案）。",
+      "3. 設計現場四出口：跳過（已會就取消）／繼續（正在形成）／改道（換案例拆小）／停止（不適或時間到）。",
+      "4. 獨立操作＋遷移測試：先獨立作答防從眾，再「同伴交換／換資料重跑」驗證。"
+    ],
+    taskAsk: "請用「忘形式教學法 7 步決策」幫我重構這段教案：1) 定義 X→O 雙路徑 2) 找出學員真正卡住的缺口 3) 刪除多餘說教與假動作，給出最少且有效的體驗設計＋安全轉場逐字稿 4) 寫出現場四出口（跳過／繼續／改道／停止）判斷條件。"
+  },
+  contrast: {
+    title: "兩極對比板書／投影片設計（左習慣 × 右空間）",
+    summary: "只用左右兩欄製造「自己認出自己」的畫面張力，絕不貼「錯／對」標籤；放筆呼吸兩次，把中間那段距離留給學員自己走。",
+    checklist: [
+      "左欄「原本的習慣」：用大白話寫出學員日常真實刺點，讓他笑著認出自己。",
+      "右欄「另一種可能」：只寫具體可操作的下一個動作或空間，不寫大道理。",
+      "可進階「左紅右綠可移動儀式」：讓學員親手把左邊焦慮便利貼撕下，移動貼到右邊新選擇區。",
+      "帶看節奏：指著左邊停 2 秒 → 問出 1 句大白話反問 → 放筆呼吸兩次等他想完。"
+    ],
+    taskAsk: "請幫我設計這張「兩極對比畫面（白板／投影片）」：1) 給出 3 組左（原本習慣）vs 右（另一種可能）的精簡對照文字（每格不超過 12 字，禁貼對錯標籤） 2) 設計指著畫面後的 1 句大白話反問與停頓節奏 3) 若適合，提供 1 個極簡可移動或單張紙筆互動儀式。"
+  },
+  rescue: {
+    title: "現場棘手接球／救火（逐秒節奏＋COACH 五種接球）",
+    summary: "遇質疑或打斷時，先守住「0–3 秒停下吐氣平視 → 3–7 秒接住處境 → 7–10 秒留白 → 10–17 秒開放探詢」，不防衛反擊、不搶話。",
+    checklist: [
+      "邏輯魔人／質疑：放筆點頭「你不用因為我站在這就相信我，你會用什麼標準判斷這方法對你有幫助？」→ 還回判斷權。",
+      "資深／急躁踢館：停 3 秒問「你是已經看過了，還是已經做過了？」→ 看過就換他的真實案例；真做過就單獨升級挑戰；離題就休息時聊。",
+      "拯救者／愛給建議：微笑喊停「他的故事才講一半，你的方案已到第三集了，換問一個你真的不知道答案的問題。」",
+      "極限縮時鐵律：砍自己的故事與延伸理論，死守安全同意＋1 輪完整做完的實操，或把突發延誤轉化成現場第一個生活隱喻。"
+    ],
+    taskAsk: "請用「忘形式 0–17 秒逐秒接球節奏」與「COACH 30 秒接球表」幫我拆解這個現場危機：1) 指出講師此刻最該忍住的衝動 2) 給我逐秒微動作＋第一句接球逐字稿 3) 寫出接下來把主導權還給學員的分岔處理步驟（若涉縮時，一併標出該砍哪段講師話術、死守哪段實操）。"
+  },
+  copy: {
+    title: "招生文案與金句拋光（去名詞刺點＋砍說明腔 3 刀）",
+    summary: "金句不是老師好有文采，而是替學員講出卡在心裡的大白話。一堂課只在破題、轉折、收束放 3 句短句，其餘保持真人對話感。",
+    checklist: [
+      "第一刀：砍掉「的／之／與／進行／提升」等公文連接詞（例：「進行情緒抽離的提升」→「拉開一點距離，把注意力還給自己」）。",
+      "第二刀：把「應該／必須」換成「有沒有另一種可能」，保留學員選擇權。",
+      "第三刀：念出來超過 20 字不喘氣就拆成兩句，切出真人呼吸節奏。",
+      "四種核心句型：兩極反轉（「不是 A，而是 B」）、三拍子短句並列、去名詞生活刺點翻譯、留白式收尾（點到為止不補說教）。"
+    ],
+    taskAsk: "請用「忘形語言金句工藝」幫我拋光這段文字：1) 先抓出裡面的講師說明腔／抽象名詞 2) 執行三刀減法，改寫成 3 個不同力道的版本（版本 A 兩極反轉句、版本 B 三拍子短句、版本 C 生活刺點問句） 3) 確保每句念出來都在 20 字內有自然呼吸點、收尾留白不說教。"
+  },
+  biz: {
+    title: "商業策展與商品定位（三原型檢核＋消費者視角）",
+    summary: "架構完整是講師的成就感，不是消費者的購買理由。主標賣生活痛點與畫面，副標賣轉化成果，上完課學員要能一句話講出帶走了什麼。",
+    checklist: [
+      "商品價值一句話測試：朋友問「你今天花錢去幹嘛？」，學員能不能用一句話說出自己帶走了什麼？",
+      "三原型品牌檢核：轉化師的創意（讓人想來）× 治療師的安全感（讓人敢來，有退出權）× 戰士的效率（可帶走清單／工具，覺得值得）。",
+      "視角切換：主標題絕對不先堆專業名詞（NLP/架構），先講職場／生活痛點，進教室再帶出方法。",
+      "上架與行銷分離：系列課可一次公布全貌與彈性票種，但行銷集中主推單堂近期課程。"
+    ],
+    taskAsk: "請用「忘形商業策展與商品檢驗模組」幫我診斷這個課程／方案：1) 跑一次「商品價值一句話測試」 2) 檢查轉化師×治療師×戰士三原型是否缺角 3) 指出「講師視角盲點」，並重新寫出 3 組對準消費者痛點的主標×副標×帶走成果。"
+  }
+};
+
+function renderWangxing() {
+  const modeKey = document.getElementById("wxMode").value;
+  const unitVal = document.getElementById("wxUnit").value.trim() || "未指定單元／一般課程";
+  const qVal = document.getElementById("wxQuestion").value.trim() || "（尚未輸入具體草稿或問題，請依選定情境先給我核心範例與實戰建議）";
+  const m = WX_MODES[modeKey];
+
+  const fullPrompt = `你現在啟用【忘形式教學法（道・法・術・器・變）V2.2】實戰顧問 Skill。
+
+${WX_SKILL_CORE}
+
+---
+【本次諮詢情境】
+- 模式：${m.title}
+- 對應單元／主題：${unitVal}
+- 我卡住的問題或草稿：
+「${qVal}」
+
+【請你給我的交付物】
+${m.taskAsk}
+最後請用紅隊終極檢核一句話自我檢查一次，確保建議沒有變成「為了忘形而硬套流程」。`;
+
+  document.getElementById("wxResult").innerHTML = `
+    <div class="ta-header">
+      <div class="ta-title">💬 ${m.title}</div>
+      <div><span class="pill pill-indigo">忘形式教學法 V2.2</span></div>
+    </div>
+    <p style="margin:0 0 12px;font-size:14px;"><strong>核心心法：</strong>${m.summary}</p>
+    <div class="rec-units">
+      ${m.checklist.map(item => `<div class="rec-card" style="font-size:13.5px;">${item}</div>`).join("")}
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;">
+      <strong style="font-size:14px;">📋 一鍵複製「問問忘形完整 Skill 提示詞」（含 V2.2 規範＋你的問題）：</strong>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-outline" onclick="copyWxSkillOnly()">僅複製忘形 Skill 定義</button>
+        <button class="btn" onclick="copyWxPrompt()">複製完整提問給 AI</button>
+      </div>
+    </div>
+    <div id="wxGeneratedPrompt" class="prompt-box"></div>
+  `;
+  document.getElementById("wxGeneratedPrompt").textContent = fullPrompt;
+}
+
+window.setWxPreset = function(mode, unit, q) {
+  document.getElementById("wxMode").value = mode;
+  document.getElementById("wxUnit").value = unit;
+  document.getElementById("wxQuestion").value = q;
+  renderWangxing();
+};
+window.copyWxPrompt = function() {
+  copyText(document.getElementById("wxGeneratedPrompt").textContent, "已複製「問問忘形完整 Skill 提示詞」！可直接貼給 AI");
+};
+window.copyWxSkillOnly = function() {
+  copyText(WX_SKILL_CORE, "已複製「忘形式教學法 V2.2」純 Skill 定義！");
+};
+
+["wxMode","wxUnit","wxQuestion"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderWangxing);
+  document.getElementById(id).addEventListener("change", renderWangxing);
+});
+
 renderTA();
 renderExplorer();
+renderWangxing();
 </script>
 </body>
 </html>
