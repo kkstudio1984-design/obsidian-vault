@@ -371,6 +371,13 @@
         <p>列印或平板開啟 `實操檢核評量` 裡的「可觀察行為表」與 `L0–L3 督導表`，確保現場不走偏、不越界。</p>
       </div>
     </div>
+    <div class="alert-box" style="margin-top:16px;background:#eef2ff;border-color:#c7d2fe;color:#1e1b4b;">
+      <strong>🧭 什麼時候要回 Antigravity（本機）請 AI 讀 Obsidian？</strong><br />
+      網頁版只放索引與配比器，不含 572 萬字正文。只有這 3 個時機需要回本機對話請 AI 讀 Obsidian（且只讀 <code>Handoff</code> 與指定段落最省 token）：<br />
+      1. <strong>要產出客製化教案／講義檔案時</strong>：在上方或下方點「🤖 複製叫本機 AI 讀 Obsidian 指令」貼回 Antigravity，讓它讀完直接寫成新檔案。<br />
+      2. <strong>要拿具體教材段落給「問問忘形」改寫時</strong>：先請本機 AI 從 Obsidian 抓出該單元的示範逐字稿或段落，再套用忘形 Skill 改寫。<br />
+      3. <strong>要拍板 <code>［待確認］</code> 技術或準備試教定稿時</strong>：請本機 AI 對照 <code>NLP 08</code> 與 <code>GS-01</code> 寫回定案版本。
+    </div>
   </section>
 
   <section id="explorer" class="card">
@@ -615,17 +622,30 @@ function renderTA() {
     <div class="rec-units">${cardsHtml}</div>
     <p style="margin:10px 0 6px;font-size:14px;"><strong>💡 案例抽換建議：</strong>${swapTip}</p>
     <div class="alert-box"><strong>🛡️ TA 專屬安全紅線提醒：</strong>${redline}</div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;">
       <strong style="font-size:14px;">📋 一鍵複製「AI 幫我改寫給這群 TA」提示詞：</strong>
-      <button class="btn" onclick="copyPrompt()">複製提示詞</button>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-outline" onclick="copyLocalObsidianCmd()">🤖 複製「叫本機 AI 讀 Obsidian 開工」指令</button>
+        <button class="btn" onclick="copyPrompt()">複製提示詞</button>
+      </div>
     </div>
     <div id="generatedPrompt" class="prompt-box"></div>
   `;
   document.getElementById("generatedPrompt").textContent = promptText;
+  window._lastLocalObsidianCmd = `請到本機 Obsidian 路徑（D:\\Obsidian-vault\\30 Outputs 輸出\\課程\\2026 NLP 執行師 100 小時課程\\），只讀取以下單元的「跨視窗交接文件 Handoff」與「講師授課手冊」必要段落（勿讀整份正文以節省 token）：
+- 選定單元：${unitIdsStr}
+- 目標對象（TA）：${taName}
+- 核心目標：${taGoal}
+- 預計規模：${durKey === "100h" ? "完整 100 小時培訓班" : durKey.replace("h"," 小時課程")}
+
+請依這些單元保留 7 環節 SOP 與 ${redline}，為「${taName}」產出客製化教學流程與案例抽換稿，完成後直接寫成本機新檔案，在對話裡只回報檔案路徑、字數與 3 行重點摘要即可。`;
 }
 
 window.copyPrompt = function() {
   copyText(document.getElementById("generatedPrompt").textContent, "已複製 TA 改寫提示詞！可直接貼給 AI 使用");
+};
+window.copyLocalObsidianCmd = function() {
+  copyText(window._lastLocalObsidianCmd || "", "已複製本機 AI 讀 Obsidian 開工指令！請直接貼回 Antigravity");
 };
 
 function renderExplorer() {
@@ -664,13 +684,22 @@ function renderExplorer() {
           <div class="unit-title">${u.title}</div>
           <div class="unit-meta">關鍵字：${u.kw}</div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f1f5f9;padding-top:8px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid #f1f5f9;padding-top:8px;">
           <span class="unit-meta">內含 5 份標準文件</span>
-          <button class="btn btn-outline" onclick="copyText('${searchKey}','已複製「${searchKey}」— 請在 Obsidian 按 Ctrl+O 貼上搜尋')">複製 Obsidian 搜尋碼</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="copyUnitReadCmd('${u.id}','${u.title}')">🤖 叫 AI 讀這單元</button>
+            <button class="btn btn-outline" onclick="copyText('${searchKey}','已複製「${searchKey}」— 請在 Obsidian 按 Ctrl+O 貼上搜尋')">複製 Obsidian 搜尋碼</button>
+          </div>
         </div>
       </div>`;
   }).join("");
 }
+
+window.copyUnitReadCmd = function(unitId, unitTitle) {
+  const folderHint = unitId.match(/^(M01-U01|M04-U01|M06-U02)$/) ? "02 標竿示範單元 Golden Samples" : "03 模組教材";
+  const cmd = `請到本機 Obsidian（D:\\Obsidian-vault\\30 Outputs 輸出\\課程\\2026 NLP 執行師 100 小時課程\\${folderHint}\\）搜尋「${unitId}」，先只讀取「${unitId}｜${unitTitle}」的「跨視窗交接文件 Handoff」（勿讀整套正文），用 5 行內濃縮摘要它的核心流程、分鐘表與安全紅線給我，等我指示下一步要改寫哪一段。`;
+  copyText(cmd, `已複製「叫本機 AI 讀 ${unitId}」省 token 指令！請貼回 Antigravity`);
+};
 
 ["taSelect","durSelect","customTaName","customTaGoal"].forEach(id => {
   document.getElementById(id).addEventListener("input", renderTA);
