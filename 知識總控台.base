@@ -1,0 +1,57 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.path.startsWith("30 Outputs 輸出/課程/2026 NLP 執行師 100 小時課程/03 模組教材")'
+properties:
+  domain:
+    displayName: 領域
+  type:
+    displayName: 類型
+  status:
+    displayName: 狀態
+  rating:
+    displayName: 重要度
+  created:
+    displayName: 建立日
+views:
+  - type: table
+    name: "📥 收件箱待拆卡"
+    filters:
+      or:
+        - file.folder.startsWith("00 Inbox 原始資料")
+        - status == "inbox"
+    order:
+      - file.name
+      - domain
+      - created
+      - source
+  - type: table
+    name: "🧠 Wiki 卡片盒"
+    filters:
+      and:
+        - file.folder.startsWith("10 Wiki 知識庫")
+    order:
+      - file.name
+      - domain
+      - type
+      - rating
+      - status
+  - type: table
+    name: "📚 創作與課程輸出"
+    filters:
+      and:
+        - file.folder.startsWith("30 Outputs 輸出")
+    order:
+      - file.name
+      - domain
+      - status
+      - created
+  - type: table
+    name: "📅 每日晨報與複盤"
+    filters:
+      and:
+        - file.folder.startsWith("40 Reviews 複盤")
+    order:
+      - file.name
+      - type
+      - created
